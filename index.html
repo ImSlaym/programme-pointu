@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme pointu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1320">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: coach de poche, direct et calme, pensé pour une main en salle de sport
+   IDEA: la fiche de séance qu'on coche au stylo, devenue tactile
+   PICTURE: la séance du jour elle-même, séries en pastilles à toucher, minuteur de repos en bas
+   COLOUR and TYPE: nuit de gymnase #0B1320, cartes #16223A, orange volley #FF8A3D ; Space Grotesk + Inter
+   LAYOUT: une colonne, réglages en haut, séance au centre, minuteur collé en bas */
+:root{color-scheme:dark;--bg:#0B1320;--card:#16223A;--card2:#1E2D4A;--ink:#EEF2F8;--mut:#A9B8CD;--line:#2A3A58;--or:#FF8A3D;--blue:#5B9BFF;--yel:#FFC94D;--teal:#3FD0AA;--red:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 140px}
+h1{font:700 32px/1.05 'Space Grotesk',sans-serif;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:14px;padding:4px;gap:4px}
+.seg button,.days button,.set,.btn{font:inherit;color:inherit;border:0;cursor:pointer}
+.seg button{min-height:44px;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--or);color:#1A0E05}
+.wdesc{font-size:14px;color:var(--mut);margin:8px 2px 16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.days button{min-height:58px;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:15px;position:relative}
+.days button i{width:8px;height:8px;border-radius:50%}
+.days button[aria-pressed=true]{outline:2px solid var(--ink);background:var(--card2)}
+.days button.today::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--or)}
+.days button.full{color:var(--teal)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+h2{font:700 30px/1.05 'Space Grotesk',sans-serif;margin:0}
+.chip{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#0B1320;white-space:nowrap}
+.meta{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.bar b{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.prog{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:14px}
+.note{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut);margin-bottom:12px}
+.note strong{color:var(--yel);font-weight:600}
+.grp{font-size:13px;font-weight:600;color:var(--mut);margin:18px 2px 8px}
+.ex{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;transition:opacity .2s}
+.ex.done{opacity:.55}
+.ex .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex .n{font-weight:600;font-size:16px}
+.ex a.n{color:var(--teal);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.ex a.n svg{flex:none}
+.ex .d{font-size:13px;color:var(--mut);white-space:nowrap}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.set{width:46px;height:46px;border-radius:50%;background:var(--bg);border:2px solid var(--line)!important;font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .15s,background .15s}
+.set[aria-pressed=true]{background:var(--teal);border-color:var(--teal)!important;color:#06231B}
+.set:active{transform:scale(.92)}
+.wide{width:auto;border-radius:999px;padding:0 18px;height:46px}
+textarea{width:100%;margin-top:10px;min-height:76px;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:var(--ink);font:16px/1.4 Inter,sans-serif;padding:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);color:var(--mut);font-weight:600;font-size:14px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+details{background:var(--card);border-radius:14px;padding:4px 14px;margin-top:22px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details ul{margin:0 0 12px;padding-left:20px;color:var(--mut);font-size:14px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.timer{position:fixed;left:0;right:0;bottom:0;background:#121C30;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:5}
+.timer.on{transform:none}
+.tin{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.tl{font-size:13px;color:var(--mut)}
+.tt{font:700 44px/1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.timer.end .tt{color:var(--or)}
+.tb{grid-column:1/-1;height:6px;background:var(--card2);border-radius:99px;overflow:hidden}
+.tb b{display:block;height:100%;background:var(--or);width:100%}
+.tbtn{display:flex;gap:8px}
+.tbtn .btn{background:var(--card2);color:var(--ink)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{font:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:700 30px/1.1 'Space Grotesk',sans-serif}
+.stat span{font-size:13px;color:var(--mut)}
+.wk{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.wk h3{margin:0;font-size:16px}
+.wk .m{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.wd .c{width:100%;height:34px;border-radius:8px;background:var(--bg);overflow:hidden;display:flex;align-items:flex-end}
+.wd .c i{display:block;width:100%;background:var(--teal)}
+.wk q{display:block;font-size:14px;color:var(--ink);margin-top:10px;quotes:none;border-left:0;background:var(--bg);border-radius:10px;padding:8px 10px}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+.small{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+#hist{display:none}
+.hist #hist{display:block}.hist #seance{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Programme pointu</h1>
+  <p class="sub">Objectif : +15 cm de détente en 2 ans (3,12 m → 3,27 m). Touche le nom d'un exercice pour voir sa vidéo.</p>
+  <div class="tabs" role="group" aria-label="Vue"><button type="button" id="tSeance" aria-pressed="true">Séance</button><button type="button" id="tHist" aria-pressed="false">Historique</button></div>
+  <div id="seance">
+  <div class="seg" id="seg" role="group" aria-label="Type de semaine"></div>
+  <p class="wdesc" id="wdesc"></p>
+  <div class="days" id="days" role="group" aria-label="Jour"></div>
+  <main id="session"></main>
+  <div class="row"><button class="btn" id="reset" type="button">Réinitialiser la séance</button></div>
+  </div>
+  <section id="hist" aria-label="Historique">
+    <div class="stats" id="stats"></div>
+    <div id="weeks"></div>
+    <div class="row"><button class="btn" id="exp" type="button">Exporter une sauvegarde</button><button class="btn" id="impB" type="button">Importer</button></div>
+    <input type="file" id="imp" accept="application/json,.json" hidden>
+    <p class="small" id="msg">Tout est enregistré dans le téléphone. Exporte de temps en temps une sauvegarde par sécurité.</p>
+  </section>
+  <details>
+    <summary>Règles d'or</summary>
+    <ul>
+      <li>8 h de sommeil par nuit, protéines à chaque repas.</li>
+      <li>Semaine allégée toutes les 6 à 8 semaines.</li>
+      <li>Pas de pliométrie ni de haut du corps lourd la veille du match.</li>
+      <li>Douleur aux genoux : stop pliométrie.</li>
+      <li>Depth jumps toujours en premier, juste après l'échauffement.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="timer" id="timer" aria-live="polite">
+  <div class="tin">
+    <div><div class="tl" id="tlab">Repos</div><div class="tt" id="ttime">0:00</div></div>
+    <div class="tbtn"><button class="btn" id="plus" type="button">+15 s</button><button class="btn" id="skip" type="button">Passer</button></div>
+    <div class="tb"><b id="tbar"></b></div>
+  </div>
+</div>
+
+<script>
+{
+const V={
+  h9090:'https://www.youtube.com/watch?v=nNH8GTq6S54',psoas:'https://www.youtube.com/watch?v=5M6zv6hGskQ',
+  mur:'https://www.youtube.com/watch?v=iQUq-Tc87N0',book:'https://www.youtube.com/watch?v=93C-PRmMra0',
+  chat:'https://www.youtube.com/watch?v=VrQgO4APZ20',epaule:'https://www.youtube.com/watch?v=ab19Z1gt3Ls'};
+const WEEKS=[
+  {id:'classique',lab:'Classique',d:'Semaine normale : tout le programme.'},
+  {id:'chargee',lab:'Chargée',d:'Club très intense cette semaine : pliométrie ~40 contacts, jambes allégées.'},
+  {id:'deload',lab:'Allégée',d:'Toutes les 6 à 8 semaines : volume réduit, charges −20 %, aucune série à l\'échec.'}];
+const COL={Force:'var(--blue)',Pliométrie:'var(--yel)','Volley club':'var(--or)',Match:'var(--red)',Repos:'var(--teal)',Récupération:'var(--teal)'};
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const VID={sq:'https://www.youtube.com/watch?v=my0tLDaWyDU',sdt:'https://www.youtube.com/watch?v=3VXmecChYYM',fb:'https://www.youtube.com/watch?v=SkNsa3eBwLA',tr:'https://www.youtube.com/watch?v=eGo4IYlbE5g',row:'https://www.youtube.com/watch?v=qXrTDQG1oUQ',dm:'https://www.youtube.com/watch?v=KP1sYz2VICk',fp:'https://www.youtube.com/watch?v=eTCBSFlCJ_s',pl:'https://www.youtube.com/watch?v=6LqqeBtFn9M',pal:'https://www.youtube.com/watch?v=nFspBRHke4w',dj:'https://www.youtube.com/watch?v=DxzbXy0lC6Y',bj:'https://www.youtube.com/watch?v=G-bxQY57mKc',cmj:'https://www.youtube.com/watch?v=MshBlueDsDk',el:'https://www.youtube.com/watch?v=w6IevIgUfxY',blk:'https://www.youtube.com/watch?v=Pb3eZwTJwKw',mb:'https://www.youtube.com/watch?v=862y57v-u5k',vid:'https://www.youtube.com/watch?v=xAx8yxDpWwA'};
+const x=(id,n,s,r,rest,v)=>({id,n,s,r,rest,v:v||VID[id]});
+const pick=(w,c,h,d)=>w==='chargee'?h:w==='deload'?d:c;
+const mob=p=>[x(p+'9090','Posture 90/90 (hanches)',2,'8/côté',20,V.h9090),x(p+'pso','Fente basse (psoas)',2,'45 s/côté',20,V.psoas),
+  x(p+'mur','Genou au mur (chevilles)',2,'10/côté',20,V.mur),x(p+'book','Open book (haut du dos)',2,'8/côté',20,V.book),
+  x(p+'chat','Chat-vache',2,'10',20,V.chat),x(p+'ep','Passage d\'épaules à l\'élastique',2,'10',20,V.epaule)];
+function plan(w){
+  const k=(c,h,d)=>pick(w,c,h,d);
+  return [
+  {t:'Force',dur:k('75 – 90 min','60 – 75 min','45 – 60 min'),note:k('','<strong>Jambes allégées</strong> : le club sollicite déjà beaucoup.','<strong>Charges −20 %</strong>, aucune série à l\'échec.'),groups:[
+    ['Jambes',[x('sq','Squat',k(4,3,2),'5',180),x('sdt','SDT roumain',k(3,2,2),'6',120),x('fb','Fentes bulgares',k(3,2,2),'8/jambe',90)]],
+    ['Haut du corps',[x('tr','Tractions',k(3,3,2),k('max','max','max −2'),120),x('row','Rowing',k(3,3,2),'8',90),x('dm','Développé militaire',k(3,3,2),'6',120),x('fp','Face pulls',k(3,3,2),'12',60)]],
+    ['Tronc',[x('pl','Gainage planche',k(3,3,2),'45 s',30),x('pal','Pallof press',k(3,3,2),'10/côté',30)]]]},
+  {t:'Volley club',dur:'Entraînement',groups:[['Séance',[x('club1','Entraînement club',1,'',0)]]]},
+  {t:'Pliométrie',dur:k('50 – 60 min','40 – 50 min','30 – 40 min'),
+   note:k('<strong>~60 contacts.</strong> Depth jumps en premier, juste après l\'échauffement. Qualité max, repos complet.','<strong>~40 contacts</strong> (semaine de club chargée). Depth jumps en premier, juste après l\'échauffement.','<strong>~30 contacts</strong>, pas de depth jumps cette semaine.'),
+   groups:[
+    ['Sauts',[...(w==='deload'?[]:[x('dj','Depth jumps',k(3,2,0),'4',120)]),x('bj','Box jumps',k(4,3,2),'4',120),x('cmj','Contre-mouvement',k(3,2,2),'5',90)]],
+    ['Technique sans ballon',[x('el','Élan d\'attaque à vide',k(3,2,2),k('6','5','6'),60),x('blk','Déplacements bloc',k(3,2,2),'30 s',60)]],
+    ['Puissance du bras',[x('mb','Médecine-ball rotations',k(3,3,2),'8/côté',60)]]]},
+  {t:'Volley club',dur:'Entraînement',groups:[['Séance',[x('club2','Entraînement club',1,'',0)]]]},
+  {t:'Repos',dur:'20 – 35 min, facultatif',note:'Rien d\'intense : jambes fraîches pour samedi.',groups:[
+    ['Mobilité · 20 min',mob('v')],['Vidéo',[x('vid','Regarder un pointu pro (Nishida…) : élan, choix d\'attaque',1,'15 min',0)]]]},
+  {t:'Match',dur:'Jour J',groups:[['Match',[x('match','Match',1,'',0)]]]},
+  {t:'Récupération',dur:'30 – 40 min',groups:[
+    ['Récup active',[x('walk','Marche',1,'30 min',0)]],['Mobilité',mob('d')],
+    ['Bilan du match',[x('bilan','1 axe à travailler la semaine suivante aux entraînements',1,'',0,null)]]]}];
+}
+const today=(new Date().getDay()+6)%7;
+const p2=n=>String(n).padStart(2,'0');
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+let S={week:'classique',done:{},notes:{}};
+try{const r=JSON.parse(localStorage.getItem('pointu-v1')||'null');if(r)S={...S,...r};}catch(e){}
+const save=()=>{try{localStorage.setItem('pointu-v1',JSON.stringify(S));}catch(e){}};
+let day=today;
+const key=d=>weekKey()+'|'+S.week+'|'+d;
+const doneSet=d=>new Set(S.done[key(d)]||[]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const play='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>';
+const fmt=s=>s>=60?(Math.floor(s/60)+' min'+(s%60?' '+(s%60):'')):s+' s';
+const countSets=p=>p.groups.flatMap(g=>g[1]).reduce((a,e)=>a+e.s,0);
+
+function render(){
+  const P=plan(S.week);
+  document.getElementById('seg').innerHTML=WEEKS.map(w=>`<button type="button" data-w="${w.id}" aria-pressed="${S.week===w.id}">${w.lab}</button>`).join('');
+  document.getElementById('wdesc').textContent=WEEKS.find(w=>w.id===S.week).d;
+  document.getElementById('days').innerHTML=P.map((p,i)=>{const full=doneSet(i).size>=countSets(p);
+    return `<button type="button" data-d="${i}" aria-pressed="${i===day}" aria-label="${DAYS[i]}" class="${i===today?'today':''} ${full?'full':''}">${DAYS[i][0]}<i style="background:${COL[p.t]}"></i></button>`}).join('');
+  const p=P[day],ds=doneSet(day),tot=countSets(p),dn=[...ds].length;
+  let h=`<div class="head"><h2>${DAYS[day]}</h2><span class="chip" style="background:${COL[p.t]}">${p.t}</span></div>
+  <div class="meta">${p.dur}${day===today?' · aujourd\'hui':''}</div>
+  <div class="bar"><b style="width:${tot?Math.round(dn/tot*100):0}%"></b></div>
+  <div class="prog"><span>${dn} / ${tot} ${tot>1?'séries':'série'}</span><span>${dn>=tot?'Séance terminée':''}</span></div>`;
+  if(p.note)h+=`<div class="note">${p.note}</div>`;
+  for(const [g,list] of p.groups){
+    h+=`<div class="grp">${g}</div>`;
+    for(const e of list){
+      const sets=Array.from({length:e.s},(_,j)=>e.id+'#'+j);
+      const all=sets.every(s=>ds.has(s));
+      const name=e.v?`<a class="n" href="${e.v}" target="_blank" rel="noopener">${play}${esc(e.n)}</a>`:`<span class="n">${esc(e.n)}</span>`;
+      const desc=e.s>1||e.r?`${e.s>1?e.s+' × ':''}${e.r}${e.rest?' · repos '+fmt(e.rest):''}`:'';
+      h+=`<div class="ex ${all?'done':''}"><div class="t">${name}<span class="d">${desc}</span></div><div class="sets">`+
+        (e.s===1?`<button type="button" class="set wide" data-s="${sets[0]}" data-rest="0" aria-pressed="${ds.has(sets[0])}">${ds.has(sets[0])?'✓ Fait':'Marquer fait'}</button>`
+        :sets.map((s,j)=>`<button type="button" class="set" data-s="${s}" data-rest="${e.rest}" data-lab="${esc(e.n)}, série ${j+2}" data-last="${j===e.s-1}" aria-pressed="${ds.has(s)}" aria-label="Série ${j+1}">${ds.has(s)?'✓':j+1}</button>`).join(''))+
+        `</div>${e.id==='bilan'?`<textarea id="bilan" placeholder="Ton axe de travail…">${esc(S.notes[weekKey()]||'')}</textarea>`:''}</div>`;
+    }
+  }
+  document.getElementById('session').innerHTML=h;
+}
+
+/* minuteur de repos */
+const T=document.getElementById('timer'),tt=document.getElementById('ttime'),tb=document.getElementById('tbar'),tl=document.getElementById('tlab');
+let endAt=0,len=0,tick=null,ac=null;
+function beep(){try{if(!ac)return;[0,.25].forEach(o=>{const g=ac.createGain(),os=ac.createOscillator();os.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime+o);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+o+.2);os.connect(g).connect(ac.destination);os.start(ac.currentTime+o);os.stop(ac.currentTime+o+.2);});}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
+function upd(){const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  tt.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tb.style.width=(len?left/len*100:0)+'%';
+  if(left<=0){clearInterval(tick);tick=null;T.classList.add('end');tt.textContent='C\'est reparti !';beep();setTimeout(()=>{if(!tick)T.classList.remove('on','end')},4000);}}
+function start(sec,lab){endAt=Date.now()+sec*1000;len=sec;tl.textContent=lab;T.classList.remove('end');T.classList.add('on');clearInterval(tick);tick=setInterval(upd,250);upd();}
+document.getElementById('plus').onclick=()=>{if(!tick)return;endAt+=15000;len+=15;upd();};
+document.getElementById('skip').onclick=()=>{clearInterval(tick);tick=null;T.classList.remove('on','end');};
+document.addEventListener('visibilitychange',()=>{if(tick)upd();});
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.w){S.week=b.dataset.w;save();render();return;}
+  if(b.dataset.d){day=+b.dataset.d;render();window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(b.dataset.s){
+    try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){}
+    const k=key(day),ds=doneSet(day),s=b.dataset.s;
+    if(ds.has(s))ds.delete(s);else{ds.add(s);const r=+b.dataset.rest;
+      if(r>0)start(r,b.dataset.last==='true'?'Repos · exercice suivant':'Repos · ensuite '+b.dataset.lab);}
+    S.done[k]=[...ds];save();render();return;}
+  if(b.id==='reset'){delete S.done[key(day)];save();render();}
+  if(b.id==='tSeance'||b.id==='tHist'){const h=b.id==='tHist';document.body.classList.toggle('hist',h);
+    document.getElementById('tSeance').setAttribute('aria-pressed',!h);document.getElementById('tHist').setAttribute('aria-pressed',h);if(h)renderHist();else render();window.scrollTo(0,0);}
+  if(b.id==='exp')exportData();
+  if(b.id==='impB')document.getElementById('imp').click();
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='bilan'){S.notes[weekKey()]=ev.target.value;save();}});
+
+/* historique */
+const parseWk=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
+const short=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function weekData(wk){
+  const days=DAYS.map((_,d)=>{let best={r:0,t:null};
+    for(const w of WEEKS){const n=(S.done[wk+'|'+w.id+'|'+d]||[]).length;if(!n)continue;
+      const r=n/countSets(plan(w.id)[d]);if(r>best.r)best={r:Math.min(1,r),t:w.id};}
+    return best;});
+  const types=days.map(x=>x.t).filter(Boolean);
+  const main=types.sort((a,b)=>types.filter(t=>t===b).length-types.filter(t=>t===a).length)[0];
+  return {days,full:days.filter(x=>x.r>=1).length,type:main};
+}
+function renderHist(){
+  const wks=[...new Set([...Object.keys(S.done).map(k=>k.split('|')[0]),...Object.keys(S.notes).filter(k=>S.notes[k])])].sort().reverse();
+  const data=wks.map(w=>[w,weekData(w)]).filter(([w,x])=>x.days.some(d=>d.r>0)||S.notes[w]);
+  const total=data.reduce((a,[,x])=>a+x.full,0);
+  document.getElementById('stats').innerHTML=`<div class="stat"><b>${total}</b><span>séances terminées</span></div><div class="stat"><b>${data.length}</b><span>semaines suivies</span></div>`;
+  document.getElementById('weeks').innerHTML=data.length?data.map(([w,x])=>{const s=parseWk(w),e=new Date(s);e.setDate(e.getDate()+6);
+    const lab=x.type?WEEKS.find(t=>t.id===x.type).lab.toLowerCase():'';
+    return `<article class="wk"><h3>Semaine du ${short(s)} au ${short(e)}${w===weekKey()?' · en cours':''}</h3>
+    <div class="m">${x.full} / 7 séances terminées${lab?' · semaine '+lab:''}</div>
+    <div class="wd">${x.days.map((d,i)=>`<div><span class="c" aria-label="${DAYS[i]} : ${Math.round(d.r*100)} %"><i style="height:${Math.round(d.r*100)}%"></i></span>${DAYS[i][0]}${d.r>=1?' ✓':''}</div>`).join('')}</div>
+    ${S.notes[w]?`<q>${esc(S.notes[w])}</q>`:''}</article>`}).join(''):'<p class="empty">Rien pour l\'instant. Coche tes séries dans l\'onglet Séance, elles apparaîtront ici semaine par semaine.</p>';
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='programme-pointu-'+weekKey()+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+document.getElementById('imp').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];if(!f)return;const msg=document.getElementById('msg');
+  try{const r=JSON.parse(await f.text());if(!r||typeof r.done!=='object')throw 0;
+    S.done={...S.done,...r.done};S.notes={...S.notes,...(r.notes||{})};save();renderHist();msg.textContent='Sauvegarde importée.';}
+  catch(e){msg.textContent='Ce fichier n\'est pas une sauvegarde valide.';}
+  ev.target.value='';
+});
+
+/* migration des anciennes clés de semaine (ex. 2026-12-1 → 2026-12-01) */
+for(const k of Object.keys(S.done)){const [w,...r]=k.split('|');const n=w.split('-').map((v,i)=>i?p2(v):v).join('-');if(n!==w){S.done[[n,...r].join('|')]=S.done[k];delete S.done[k];}}
+save();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();
+}
+</script>
+</body>
+</html>

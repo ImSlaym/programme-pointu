@@ -1,0 +1,17 @@
+{
+  "name": "Programme pointu",
+  "short_name": "Pointu",
+  "description": "Séances de volley, minuteur de repos et historique des semaines",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1320",
+  "theme_color": "#0B1320",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
