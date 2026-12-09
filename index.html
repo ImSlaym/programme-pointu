@@ -174,8 +174,9 @@ const DEF_REM={0:{on:false,t:'18:00'},1:{on:false,t:'18:00'},2:{on:false,t:'18:0
 const p2=n=>String(n).padStart(2,'0');
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
 let S={done:{},notes:{},rem:DEF_REM,progs:[],active:null};
-try{const r=JSON.parse(localStorage.getItem('pointu-v1')||'null');if(r)S={...S,...r};}catch(e){}
-const save=()=>{try{localStorage.setItem('pointu-v1',JSON.stringify(S));}catch(e){}};
+const CFG=window.APP_CFG||{},SKEY=CFG.store||'pointu-v1';
+try{const r=JSON.parse(localStorage.getItem(SKEY)||'null');if(r)S={...S,...r};}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}};
 let day=today;
 if(!Array.isArray(S.progs))S.progs=[];
 const curProg=()=>S.progs.find(p=>p.id===S.active)||S.progs[0]||null;
@@ -461,6 +462,15 @@ async function testRem(){
 }
 if(!NATIVE&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();
+/* programme pré-chargé (site dédié) */
+if(CFG.seed)fetch(CFG.seed,{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  const v=+j.seedVersion||1;if((+S.seedVer||0)>=v)return;
+  const q=cleanProg(j);q.id='seed';const k=S.progs.findIndex(z=>z.id==='seed');
+  if(k>=0)S.progs[k]=q;else S.progs.unshift(q);
+  if(!S.progs.some(z=>z.id===S.active))S.active='seed';
+  const first=!S.seedVer;S.seedVer=v;save();render();
+  if(!first)document.getElementById('wdesc').textContent='Ton programme a été mis à jour.';
+}).catch(()=>{});
 }
 </script>
 </body>
