@@ -1,10 +1,10 @@
 {
  "format": "repas-plan",
  "version": 1,
- "seedVersion": 2,
+ "seedVersion": 3,
  "name": "Maintien 85 kg – sportif",
  "targets": {
-  "k": 3100,
+  "k": 3000,
   "p": 160,
   "f": 85,
   "fib": 30
@@ -252,6 +252,16 @@
    "f": 2.5,
    "fib": 8
   },
+  "epinards": {
+   "n": "Épinards surgelés",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 25,
+   "p": 3,
+   "c": 1.5,
+   "f": 0.4,
+   "fib": 2.5
+  },
   "pdt": {
    "n": "Pommes de terre",
    "r": "Fruits et légumes",
@@ -302,6 +312,57 @@
    "f": 1.5,
    "fib": 3
   },
+  "tortilla": {
+   "n": "Tortillas de blé",
+   "r": "Épicerie",
+   "u": "pc",
+   "g": 60,
+   "k": 300,
+   "p": 8,
+   "c": 50,
+   "f": 7,
+   "fib": 3
+  },
+  "semoule": {
+   "n": "Semoule complète",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 350,
+   "p": 12,
+   "c": 70,
+   "f": 2,
+   "fib": 7
+  },
+  "ratatouille": {
+   "n": "Ratatouille (boîte ou surgelée)",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 60,
+   "p": 1.2,
+   "c": 6,
+   "f": 3.5,
+   "fib": 2
+  },
+  "lentilles": {
+   "n": "Lentilles corail",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 340,
+   "p": 24,
+   "c": 50,
+   "f": 1.5,
+   "fib": 11
+  },
+  "coco": {
+   "n": "Lait de coco léger",
+   "r": "Épicerie",
+   "u": "ml",
+   "k": 70,
+   "p": 0.7,
+   "c": 2,
+   "f": 6.5,
+   "fib": 0
+  },
   "carotte": {
    "n": "Carottes",
    "r": "Fruits et légumes",
@@ -312,6 +373,17 @@
    "c": 7,
    "f": 0.2,
    "fib": 2.5
+  },
+  "avocat": {
+   "n": "Avocats",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 140,
+   "k": 200,
+   "p": 2,
+   "c": 2,
+   "f": 20,
+   "fib": 6
   },
   "fruitsr": {
    "n": "Fruits rouges surgelés",
@@ -333,6 +405,16 @@
    "f": 0,
    "fib": 0
   },
+  "choco": {
+   "n": "Chocolat noir 70 %",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 570,
+   "p": 8,
+   "c": 35,
+   "f": 42,
+   "fib": 10
+  },
   "sauce": {
    "n": "Coulis de tomate",
    "r": "Épicerie",
@@ -342,6 +424,17 @@
    "c": 6,
    "f": 0.5,
    "fib": 1.5
+  },
+  "kiwi": {
+   "n": "Kiwis",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 80,
+   "k": 60,
+   "p": 1,
+   "c": 11,
+   "f": 0.5,
+   "fib": 3
   }
  },
  "meals": {
@@ -436,6 +529,31 @@
     "À emporter : un pot de skyr, une poignée d'amandes, une pomme et une banane."
    ]
   },
+  "col2": {
+   "n": "Tartines, fromage blanc, kiwis",
+   "slot": "col",
+   "ing": [
+    [
+     "painc",
+     70
+    ],
+    [
+     "cacahuete",
+     15
+    ],
+    [
+     "fblanc",
+     200
+    ],
+    [
+     "kiwi",
+     2
+    ]
+   ],
+   "steps": [
+    "Pain complet + beurre de cacahuète, fromage blanc, deux kiwis."
+   ]
+  },
   "chili": {
    "n": "Chili con carne express",
    "slot": "dej",
@@ -508,7 +626,7 @@
    "ing": [
     [
      "pates",
-     150
+     120
     ],
     [
      "thon",
@@ -563,6 +681,68 @@
     "Salade à côté."
    ]
   },
+  "saumonpates": {
+   "n": "Saumon, pâtes complètes, épinards",
+   "slot": "din",
+   "ing": [
+    [
+     "saumon",
+     150
+    ],
+    [
+     "pates",
+     120
+    ],
+    [
+     "epinards",
+     200
+    ],
+    [
+     "huile",
+     5
+    ],
+    [
+     "painc",
+     50
+    ]
+   ],
+   "steps": [
+    "Pâtes à cuire (10 min).",
+    "Saumon à la poêle 4 min de chaque côté, peau en dessous d'abord.",
+    "Épinards 5 min à la poêle avec l'huile."
+   ]
+  },
+  "steak": {
+   "n": "Steak haché, semoule, ratatouille",
+   "slot": "din",
+   "ing": [
+    [
+     "boeuf",
+     200
+    ],
+    [
+     "semoule",
+     110
+    ],
+    [
+     "ratatouille",
+     250
+    ],
+    [
+     "painc",
+     60
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Semoule : même volume d'eau bouillante, couvrir 5 min.",
+    "Steak à la poêle 2-3 min par face.",
+    "Ratatouille réchauffée."
+   ]
+  },
   "bolo": {
    "n": "Pâtes bolognaise",
    "slot": "din",
@@ -573,7 +753,7 @@
     ],
     [
      "pates",
-     150
+     120
     ],
     [
      "sauce",
@@ -597,6 +777,40 @@
     "Pâtes, sauce, emmental."
    ]
   },
+  "wraps": {
+   "n": "Wraps poulet, avocat, crudités",
+   "slot": "din",
+   "ing": [
+    [
+     "tortilla",
+     3
+    ],
+    [
+     "poulet",
+     170
+    ],
+    [
+     "avocat",
+     0.5
+    ],
+    [
+     "salade",
+     50
+    ],
+    [
+     "carotte",
+     1
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Poulet en lamelles à la poêle 8 min (épices au choix).",
+    "Garnir les tortillas : poulet, avocat écrasé, salade, carotte râpée, emmental."
+   ]
+  },
   "saumonriz": {
    "n": "Saumon, riz, haricots verts",
    "slot": "din",
@@ -607,7 +821,7 @@
     ],
     [
      "riz",
-     140
+     120
     ],
     [
      "hverts",
@@ -627,6 +841,62 @@
     "Saumon à la poêle 4 min par face.",
     "Haricots verts 6 min à la poêle ou à la vapeur."
    ]
+  },
+  "dhal": {
+   "n": "Dhal de lentilles corail, riz, œufs",
+   "slot": "din",
+   "ing": [
+    [
+     "lentilles",
+     90
+    ],
+    [
+     "coco",
+     100
+    ],
+    [
+     "tomate",
+     150
+    ],
+    [
+     "oignon",
+     0.5
+    ],
+    [
+     "riz",
+     80
+    ],
+    [
+     "oeuf",
+     2
+    ],
+    [
+     "epinards",
+     100
+    ]
+   ],
+   "steps": [
+    "Oignon revenu, puis lentilles, tomates, lait de coco, 300 ml d'eau, curry : 15 min.",
+    "Épinards dans les 5 dernières minutes.",
+    "Riz à part, deux œufs durs (10 min) à côté."
+   ]
+  },
+  "dess": {
+   "n": "Dessert : chocolat noir + skyr",
+   "slot": "din",
+   "ing": [
+    [
+     "choco",
+     20
+    ],
+    [
+     "skyr",
+     150
+    ]
+   ],
+   "steps": [
+    "Deux carrés de chocolat noir et un skyr."
+   ]
   }
  },
  "days": [
@@ -634,43 +904,43 @@
    "d": "Lun",
    "m": [
     "porridge",
-    "pouletriz",
+    "chili",
     "col1",
-    "bolo"
+    "saumonpates"
    ]
   },
   {
    "d": "Mar",
    "m": [
-    "porridge",
-    "pthon",
-    "col1",
-    "saumonriz"
+    "oeufs",
+    "pouletriz",
+    "col2",
+    "steak"
    ]
   },
   {
    "d": "Mer",
    "m": [
     "porridge",
-    "pouletriz",
+    "chili",
     "col1",
-    "chili"
+    "bolo"
    ]
   },
   {
    "d": "Jeu",
    "m": [
-    "porridge",
-    "pthon",
-    "col1",
-    "bolo"
+    "oeufs",
+    "pouletriz",
+    "col2",
+    "wraps"
    ]
   },
   {
    "d": "Ven",
    "m": [
     "porridge",
-    "pouletriz",
+    "chili",
     "col1",
     "saumonriz"
    ]
@@ -680,22 +950,23 @@
    "m": [
     "oeufs",
     "pthon",
-    "col1",
-    "bolo"
+    "col2",
+    "bolo",
+    "dess"
    ]
   },
   {
    "d": "Dim",
    "m": [
-    "oeufs",
+    "porridge",
     "omelette",
     "col1",
-    "chili"
+    "dhal"
    ]
   }
  ],
  "rules": [
-  "Objectif : maintenir 85 kg. Environ 3 100 kcal par jour (estimation pour 24 ans, 1,86 m, 85 kg et 4-5 séances par semaine), à ajuster : pèse-toi le matin 1 fois par semaine. Si tu perds plus de 0,5 kg en 2 semaines, ajoute une tranche de pain ou 30 g de riz/pâtes par repas ; si tu prends, enlève-les.",
+  "Objectif : maintenir 85 kg. Environ 3 000 kcal par jour, à ajuster : pèse-toi le matin 1 fois par semaine. Si tu perds plus de 0,5 kg en 2 semaines, ajoute une tranche de pain ou 30 g de riz/pâtes par repas ; si tu prends, enlève-les.",
   "Protéines : 160-200 g par jour (environ 2 g/kg), réparties sur 4 repas de 30-60 g, la plage conseillée pour les sportifs qui s'entraînent en force.",
   "Glucides : la plus grosse part de l'énergie (riz, pâtes, pain, avoine, fruits), surtout les jours de volley et de match.",
   "Fibres : au moins 30 g par jour (céréales complètes, légumineuses, fruits et légumes).",
