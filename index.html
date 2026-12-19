@@ -172,6 +172,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
   <button class="back" type="button" data-home>← Accueil</button>
   <h1 id="ftitle">Nourriture</h1>
   <p class="sub" id="fsub"></p>
+  <select id="fsel" hidden aria-label="Plan de la semaine" style="width:100%;font:600 16px Inter,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;min-height:46px;margin-bottom:14px"></select>
   <div class="tabs" role="group" aria-label="Vue" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" data-ft="jour" aria-pressed="true">Repas</button><button type="button" data-ft="courses" aria-pressed="false">Courses</button><button type="button" data-ft="reperes" aria-pressed="false">Repères</button></div>
   <div id="fbody"></div>
   <input type="file" id="fimp" accept="application/json,.json" hidden>
@@ -557,8 +558,10 @@ if(CFG.seed)fetch(CFG.seed,{cache:'no-store'}).then(r=>r.json()).then(j=>{
 /* ===== Accueil + nourriture ===== */
 (function(){
 const FKEY=SKEY+'-food',FURL=CFG.food===false?null:(CFG.food||'repas.json');
-let F={plan:null,ver:0,chk:{},mode:'home'};
+let F={plans:[],act:null,ver:0,chk:{},mode:'home'};
 try{const r=JSON.parse(localStorage.getItem(FKEY)||'null');if(r)F={...F,...r};}catch(e){}
+if(F.plan){F.plans=[{...F.plan,id:F.src==='import'?'imp-old':'seed0'}];delete F.plan;F.ver=0;}
+const curP=()=>F.plans.find(x=>x.id===F.act)||F.plans[0]||null;
 const fsave=()=>{try{localStorage.setItem(FKEY,JSON.stringify(F));}catch(e){}};
 let fday=today,ftab='jour';const B=document.body;
 const SL={pdj:'Petit-déjeuner',dej:'Déjeuner',col:'Collation',din:'Dîner'};
@@ -572,7 +575,7 @@ function cleanPlan(j){if(!j||j.format!=='repas-plan'||!j.foods||!j.meals||!Array
   const t=j.targets||{};
   return {name:String(j.name||'Plan repas').slice(0,80),targets:{k:num(t.k)||2500,p:num(t.p)||120,f:num(t.f),fib:num(t.fib)||30},foods,meals,days,rules:(j.rules||[]).map(x=>String(x).slice(0,500)).slice(0,20)};}
 const grams=(f,q)=>f.u==='pc'?q*(f.g||100):q;
-function macros(m){const P=F.plan,t={k:0,p:0,c:0,f:0,fib:0};for(const [id,q] of m.ing){const f=P.foods[id],g=grams(f,q)/100;for(const x in t)t[x]+=f[x]*g;}return t;}
+function macros(m){const P=curP(),t={k:0,p:0,c:0,f:0,fib:0};for(const [id,q] of m.ing){const f=P.foods[id],g=grams(f,q)/100;for(const x in t)t[x]+=f[x]*g;}return t;}
 function qty(f,q){if(f.u==='pc')return String(Math.ceil(q-1e-9));
   if(f.u==='ml')return q>=1000?(Math.round(q/100)/10).toString().replace('.',',')+' L':Math.round(q/10)*10+' ml';
   return q>=1000?(Math.round(q/100)/10).toString().replace('.',',')+' kg':Math.ceil(q/10)*10+' g';}
@@ -580,8 +583,9 @@ const iq=(f,q)=>f.u==='pc'?(q===0.5?'½':String(q).replace('.',','))+' ':(f.u===
 function setMode(m){F.mode=m;fsave();B.classList.remove('m-home','m-food','m-sport');B.classList.add('m-'+m);window.scrollTo(0,0);if(m==='home')renderHome();if(m==='food')renderFood();}
 function renderHome(){const d=new Date();document.getElementById('hdate').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   try{const cp=curProg();const P=cp?toPlan(cp):null;document.getElementById('hSport').textContent=P?(P[today].t||'Repos')+(P[today].dur?' · '+P[today].dur:''):'Aucun programme';}catch(e){}
-  const P=F.plan;document.getElementById('hFood').textContent=P?(P.days[today].m.filter(x=>P.meals[x].slot==='din').map(x=>'Ce soir : '+P.meals[x].n)[0]||'Repas du jour et liste de courses'):'Importe un plan repas';}
-function renderFood(){const el=document.getElementById('fbody'),P=F.plan;
+  const P=curP();document.getElementById('hFood').textContent=P?(P.days[today].m.filter(x=>P.meals[x].slot==='din').map(x=>'Ce soir : '+P.meals[x].n)[0]||'Repas du jour et liste de courses'):'Importe un plan repas';}
+function renderFood(){const el=document.getElementById('fbody'),P=curP();
+  const sel=document.getElementById('fsel');sel.hidden=F.plans.length<2;sel.innerHTML=F.plans.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
   document.querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ft===ftab));
   document.getElementById('ftitle').textContent=P?P.name:'Nourriture';
   if(!P){document.getElementById('fsub').textContent='';el.innerHTML='<div class="rest">Aucun plan repas pour l\'instant.<div class="row"><button class="btn prim" type="button" data-fimp>Importer un plan (JSON)</button></div></div>';return;}
@@ -603,7 +607,7 @@ function renderFood(){const el=document.getElementById('fbody'),P=F.plan;
       <ul>${m.ing.map(([fid,q])=>{const f=P.foods[fid];let nm=f.n.replace(/ \(.*\)$/,'').toLowerCase();if(f.u==='pc'&&q<=1)nm=nm.replace(/^(\S+?)s\b/,'$1');else if(f.u!=='pc')nm='de '+nm;nm=nm.replace(/^de ([aeiouyœé])/i,"d'$1");return `<li>${iq(f,q)}${esc(nm)}</li>`;}).join('')}</ul>
       ${m.steps.length?`<details><summary>Préparation</summary><ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div>`;}
   } else if(ftab==='courses'){
-    const wk=weekKey(),chk=(F.chk[wk]=F.chk[wk]||{}),need={};
+    const wk=weekKey()+'|'+P.id,chk=(F.chk[wk]=F.chk[wk]||{}),need={};
     for(const d of P.days)for(const id of d.m)for(const [fid,q] of P.meals[id].ing)need[fid]=(need[fid]||0)+q;
     const ids=Object.keys(need),left=ids.filter(i=>!chk[i]).length;
     h+=`<p class="wdesc" style="margin-top:0">Tout ce qu'il faut pour la semaine. Coche au fur et à mesure dans le magasin : ${left} article${left>1?'s':''} restant${left>1?'s':''}.</p>`;
@@ -620,17 +624,19 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,input')
   if(b.id==='goSport')return setMode('sport');if(b.id==='goFood')return setMode('food');if(b.hasAttribute('data-home'))return setMode('home');
   if(b.dataset.ft){ftab=b.dataset.ft;renderFood();return;}
   if(b.dataset.fd){fday=+b.dataset.fd;renderFood();return;}
-  if(b.dataset.fc){const wk=weekKey();F.chk[wk]=F.chk[wk]||{};F.chk[wk][b.dataset.fc]=b.checked;for(const k of Object.keys(F.chk))if(k!==wk)delete F.chk[k];fsave();b.closest('label').classList.toggle('ok',b.checked);return;}
+  if(b.dataset.fc){const wk=weekKey()+'|'+curP().id;F.chk[wk]=F.chk[wk]||{};F.chk[wk][b.dataset.fc]=b.checked;for(const k of Object.keys(F.chk))if(!k.startsWith(weekKey()))delete F.chk[k];fsave();b.closest('label').classList.toggle('ok',b.checked);return;}
   if(b.hasAttribute('data-fclear')){F.chk={};fsave();renderFood();return;}
   if(b.hasAttribute('data-fimp')){document.getElementById('fimp').click();return;}
-  if(b.hasAttribute('data-fexp')&&F.plan){shareFile('plan-repas.json',JSON.stringify({format:'repas-plan',version:1,...F.plan,days:F.plan.days.map((d,i)=>({d:DAYS[i].slice(0,3),m:d.m}))},null,1),'application/json');return;}
+  if(b.hasAttribute('data-fexp')&&curP()){const Q=curP();shareFile('plan-repas.json',JSON.stringify({format:'repas-plan',version:1,...Q,days:Q.days.map((d,i)=>({d:DAYS[i].slice(0,3),m:d.m}))},null,1),'application/json');return;}
 });
 document.getElementById('fimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  try{F.plan=cleanPlan(JSON.parse(await f.text()));F.src='import';fsave();ftab='jour';renderFood();}catch(err){alert('Ce fichier n\'est pas un plan repas valide.');}e.target.value='';});
+  try{const j=JSON.parse(await f.text());const L=Array.isArray(j.plans)?j.plans:[j];for(const x of L){const q=cleanPlan(x);q.id='imp-'+uid();F.plans.push(q);F.act=q.id;}fsave();ftab='jour';renderFood();}catch(err){alert('Ce fichier n\'est pas un plan repas valide.');}e.target.value='';});
 if(!FURL){B.classList.add('m-sport');return;}
 B.classList.add('hasfood');setMode('home');
-fetch(FURL,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||F.src==='import')return;const v=+j.seedVersion||1;if(F.plan&&F.ver>=v)return;
-  F.plan=cleanPlan(j);F.ver=v;fsave();if(B.classList.contains('m-food'))renderFood();else renderHome();}).catch(()=>{});
+document.getElementById('fsel').addEventListener('change',e=>{F.act=e.target.value;fsave();renderFood();});
+fetch(FURL,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const v=+j.seedVersion||1;if(F.ver>=v&&F.plans.some(x=>x.id.startsWith('seed')))return;
+  const L=(Array.isArray(j.plans)?j.plans:[j]).map((x,i)=>({...cleanPlan(x),id:'seed'+i}));
+  F.plans=[...L,...F.plans.filter(x=>!x.id.startsWith('seed'))];if(!F.plans.some(x=>x.id===F.act))F.act=F.plans[0].id;F.ver=v;fsave();if(B.classList.contains('m-food'))renderFood();else renderHome();}).catch(()=>{});
 })();
 }
 </script>
