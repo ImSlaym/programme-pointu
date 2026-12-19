@@ -1,0 +1,977 @@
+{
+ "format": "repas-plan",
+ "version": 1,
+ "seedVersion": 1,
+ "name": "Maintien 85 kg – sportif",
+ "targets": {
+  "k": 3000,
+  "p": 160,
+  "f": 85,
+  "fib": 30
+ },
+ "slots": {
+  "pdj": "Petit-déjeuner",
+  "dej": "Déjeuner",
+  "col": "Collation",
+  "din": "Dîner"
+ },
+ "foods": {
+  "avoine": {
+   "n": "Flocons d'avoine",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 370,
+   "p": 13.5,
+   "c": 59,
+   "f": 7,
+   "fib": 10
+  },
+  "lait": {
+   "n": "Lait demi-écrémé",
+   "r": "Frais",
+   "u": "ml",
+   "k": 46,
+   "p": 3.3,
+   "c": 4.8,
+   "f": 1.6,
+   "fib": 0
+  },
+  "banane": {
+   "n": "Bananes",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 120,
+   "k": 90,
+   "p": 1.1,
+   "c": 20,
+   "f": 0.3,
+   "fib": 2.6
+  },
+  "cacahuete": {
+   "n": "Beurre de cacahuète",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 600,
+   "p": 25,
+   "c": 15,
+   "f": 50,
+   "fib": 6
+  },
+  "skyr": {
+   "n": "Skyr nature",
+   "r": "Frais",
+   "u": "g",
+   "k": 60,
+   "p": 11,
+   "c": 4,
+   "f": 0.2,
+   "fib": 0
+  },
+  "oeuf": {
+   "n": "Œufs",
+   "r": "Frais",
+   "u": "pc",
+   "g": 55,
+   "k": 140,
+   "p": 12.5,
+   "c": 0.5,
+   "f": 9.7,
+   "fib": 0
+  },
+  "painc": {
+   "n": "Pain complet",
+   "r": "Boulangerie",
+   "u": "g",
+   "k": 240,
+   "p": 9,
+   "c": 43,
+   "f": 2.5,
+   "fib": 7
+  },
+  "fblanc": {
+   "n": "Fromage blanc 0 %",
+   "r": "Frais",
+   "u": "g",
+   "k": 48,
+   "p": 7.7,
+   "c": 4,
+   "f": 0.1,
+   "fib": 0
+  },
+  "orange": {
+   "n": "Oranges",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 150,
+   "k": 47,
+   "p": 0.9,
+   "c": 9,
+   "f": 0.1,
+   "fib": 2
+  },
+  "pomme": {
+   "n": "Pommes",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 150,
+   "k": 53,
+   "p": 0.3,
+   "c": 12,
+   "f": 0.2,
+   "fib": 2
+  },
+  "amandes": {
+   "n": "Amandes",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 600,
+   "p": 21,
+   "c": 7,
+   "f": 52,
+   "fib": 12
+  },
+  "poulet": {
+   "n": "Filets de poulet",
+   "r": "Viande et poisson",
+   "u": "g",
+   "k": 110,
+   "p": 23,
+   "c": 0,
+   "f": 1.5,
+   "fib": 0
+  },
+  "riz": {
+   "n": "Riz basmati",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 355,
+   "p": 8,
+   "c": 78,
+   "f": 0.8,
+   "fib": 1.5
+  },
+  "brocoli": {
+   "n": "Brocolis surgelés",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 30,
+   "p": 2.8,
+   "c": 3,
+   "f": 0.4,
+   "fib": 3
+  },
+  "hverts": {
+   "n": "Haricots verts surgelés",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 30,
+   "p": 2,
+   "c": 4,
+   "f": 0.2,
+   "fib": 3
+  },
+  "huile": {
+   "n": "Huile d'olive",
+   "r": "Épicerie",
+   "u": "ml",
+   "k": 820,
+   "p": 0,
+   "c": 0,
+   "f": 92,
+   "fib": 0
+  },
+  "boeuf": {
+   "n": "Bœuf haché 5 %",
+   "r": "Viande et poisson",
+   "u": "g",
+   "k": 125,
+   "p": 21,
+   "c": 0,
+   "f": 5,
+   "fib": 0
+  },
+  "hrouges": {
+   "n": "Haricots rouges en boîte (égouttés)",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 110,
+   "p": 7.5,
+   "c": 15,
+   "f": 0.5,
+   "fib": 6.5
+  },
+  "tomate": {
+   "n": "Tomates concassées en boîte",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 25,
+   "p": 1.2,
+   "c": 3.5,
+   "f": 0.2,
+   "fib": 1.2
+  },
+  "poivron": {
+   "n": "Poivrons",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 150,
+   "k": 30,
+   "p": 1,
+   "c": 5,
+   "f": 0.3,
+   "fib": 2
+  },
+  "oignon": {
+   "n": "Oignons",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 100,
+   "k": 40,
+   "p": 1.2,
+   "c": 8,
+   "f": 0.1,
+   "fib": 1.7
+  },
+  "saumon": {
+   "n": "Pavés de saumon",
+   "r": "Viande et poisson",
+   "u": "g",
+   "k": 200,
+   "p": 20,
+   "c": 0,
+   "f": 13,
+   "fib": 0
+  },
+  "pates": {
+   "n": "Pâtes complètes",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 350,
+   "p": 13,
+   "c": 64,
+   "f": 2.5,
+   "fib": 8
+  },
+  "epinards": {
+   "n": "Épinards surgelés",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 25,
+   "p": 3,
+   "c": 1.5,
+   "f": 0.4,
+   "fib": 2.5
+  },
+  "pdt": {
+   "n": "Pommes de terre",
+   "r": "Fruits et légumes",
+   "u": "g",
+   "k": 80,
+   "p": 2,
+   "c": 17,
+   "f": 0.1,
+   "fib": 2
+  },
+  "emmental": {
+   "n": "Emmental râpé",
+   "r": "Frais",
+   "u": "g",
+   "k": 380,
+   "p": 28,
+   "c": 0,
+   "f": 30,
+   "fib": 0
+  },
+  "salade": {
+   "n": "Salade verte (sachet)",
+   "r": "Fruits et légumes",
+   "u": "g",
+   "k": 15,
+   "p": 1.3,
+   "c": 1.5,
+   "f": 0.2,
+   "fib": 1.5
+  },
+  "thon": {
+   "n": "Thon au naturel (égoutté)",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 115,
+   "p": 26,
+   "c": 0,
+   "f": 1,
+   "fib": 0
+  },
+  "mais": {
+   "n": "Maïs en boîte (égoutté)",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 100,
+   "p": 3,
+   "c": 18,
+   "f": 1.5,
+   "fib": 3
+  },
+  "tortilla": {
+   "n": "Tortillas de blé",
+   "r": "Épicerie",
+   "u": "pc",
+   "g": 60,
+   "k": 300,
+   "p": 8,
+   "c": 50,
+   "f": 7,
+   "fib": 3
+  },
+  "semoule": {
+   "n": "Semoule complète",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 350,
+   "p": 12,
+   "c": 70,
+   "f": 2,
+   "fib": 7
+  },
+  "ratatouille": {
+   "n": "Ratatouille (boîte ou surgelée)",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 60,
+   "p": 1.2,
+   "c": 6,
+   "f": 3.5,
+   "fib": 2
+  },
+  "lentilles": {
+   "n": "Lentilles corail",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 340,
+   "p": 24,
+   "c": 50,
+   "f": 1.5,
+   "fib": 11
+  },
+  "coco": {
+   "n": "Lait de coco léger",
+   "r": "Épicerie",
+   "u": "ml",
+   "k": 70,
+   "p": 0.7,
+   "c": 2,
+   "f": 6.5,
+   "fib": 0
+  },
+  "carotte": {
+   "n": "Carottes",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 100,
+   "k": 35,
+   "p": 0.8,
+   "c": 7,
+   "f": 0.2,
+   "fib": 2.5
+  },
+  "avocat": {
+   "n": "Avocats",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 140,
+   "k": 200,
+   "p": 2,
+   "c": 2,
+   "f": 20,
+   "fib": 6
+  },
+  "fruitsr": {
+   "n": "Fruits rouges surgelés",
+   "r": "Surgelés",
+   "u": "g",
+   "k": 45,
+   "p": 1,
+   "c": 8,
+   "f": 0.4,
+   "fib": 5
+  },
+  "miel": {
+   "n": "Miel",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 310,
+   "p": 0.4,
+   "c": 76,
+   "f": 0,
+   "fib": 0
+  },
+  "choco": {
+   "n": "Chocolat noir 70 %",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 570,
+   "p": 8,
+   "c": 35,
+   "f": 42,
+   "fib": 10
+  },
+  "sauce": {
+   "n": "Coulis de tomate",
+   "r": "Épicerie",
+   "u": "g",
+   "k": 35,
+   "p": 1.5,
+   "c": 6,
+   "f": 0.5,
+   "fib": 1.5
+  },
+  "kiwi": {
+   "n": "Kiwis",
+   "r": "Fruits et légumes",
+   "u": "pc",
+   "g": 80,
+   "k": 60,
+   "p": 1,
+   "c": 11,
+   "f": 0.5,
+   "fib": 3
+  }
+ },
+ "meals": {
+  "porridge": {
+   "n": "Porridge protéiné",
+   "slot": "pdj",
+   "ing": [
+    [
+     "avoine",
+     100
+    ],
+    [
+     "lait",
+     300
+    ],
+    [
+     "banane",
+     1
+    ],
+    [
+     "cacahuete",
+     20
+    ],
+    [
+     "skyr",
+     150
+    ]
+   ],
+   "steps": [
+    "Cuire les flocons dans le lait 3-4 min (ou 2 min au micro-ondes en remuant).",
+    "Ajouter la banane en rondelles et le beurre de cacahuète.",
+    "Manger avec le skyr à côté (ou mélangé, une fois tiède)."
+   ]
+  },
+  "oeufs": {
+   "n": "Œufs brouillés, pain complet",
+   "slot": "pdj",
+   "ing": [
+    [
+     "oeuf",
+     3
+    ],
+    [
+     "painc",
+     100
+    ],
+    [
+     "fblanc",
+     200
+    ],
+    [
+     "fruitsr",
+     100
+    ],
+    [
+     "miel",
+     10
+    ],
+    [
+     "orange",
+     1
+    ]
+   ],
+   "steps": [
+    "Brouiller les œufs à feu doux 3 min avec une pincée de sel.",
+    "Pain grillé à côté.",
+    "Fromage blanc avec les fruits rouges (décongelés la veille) et le miel. Une orange."
+   ]
+  },
+  "col1": {
+   "n": "Skyr, amandes, fruits",
+   "slot": "col",
+   "ing": [
+    [
+     "skyr",
+     200
+    ],
+    [
+     "amandes",
+     30
+    ],
+    [
+     "pomme",
+     1
+    ],
+    [
+     "banane",
+     1
+    ]
+   ],
+   "steps": [
+    "À emporter : un pot de skyr, une poignée d'amandes, une pomme et une banane."
+   ]
+  },
+  "col2": {
+   "n": "Tartines, fromage blanc, kiwis",
+   "slot": "col",
+   "ing": [
+    [
+     "painc",
+     70
+    ],
+    [
+     "cacahuete",
+     15
+    ],
+    [
+     "fblanc",
+     200
+    ],
+    [
+     "kiwi",
+     2
+    ]
+   ],
+   "steps": [
+    "Pain complet + beurre de cacahuète, fromage blanc, deux kiwis."
+   ]
+  },
+  "chili": {
+   "n": "Chili con carne express",
+   "slot": "dej",
+   "ing": [
+    [
+     "boeuf",
+     170
+    ],
+    [
+     "hrouges",
+     130
+    ],
+    [
+     "tomate",
+     150
+    ],
+    [
+     "poivron",
+     0.5
+    ],
+    [
+     "oignon",
+     0.5
+    ],
+    [
+     "riz",
+     120
+    ],
+    [
+     "huile",
+     5
+    ]
+   ],
+   "steps": [
+    "Lancer le riz (12 min).",
+    "Pendant ce temps : oignon et poivron émincés 3 min dans l'huile, puis le bœuf 3 min.",
+    "Ajouter tomates, haricots rouges, cumin, paprika : 8 min à feu moyen."
+   ]
+  },
+  "pouletriz": {
+   "n": "Poulet, riz, brocolis",
+   "slot": "dej",
+   "ing": [
+    [
+     "poulet",
+     180
+    ],
+    [
+     "riz",
+     125
+    ],
+    [
+     "brocoli",
+     200
+    ],
+    [
+     "huile",
+     10
+    ]
+   ],
+   "steps": [
+    "Lancer le riz (12 min) et les brocolis (vapeur ou micro-ondes 6 min).",
+    "Poulet en morceaux à la poêle avec l'huile, sel, paprika : 8-10 min.",
+    "Un filet de sauce soja si tu veux."
+   ]
+  },
+  "pthon": {
+   "n": "Pâtes au thon, tomate, maïs",
+   "slot": "dej",
+   "ing": [
+    [
+     "pates",
+     120
+    ],
+    [
+     "thon",
+     140
+    ],
+    [
+     "sauce",
+     150
+    ],
+    [
+     "mais",
+     70
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Cuire les pâtes.",
+    "Mélanger avec le coulis chaud, le thon et le maïs, emmental par-dessus."
+   ]
+  },
+  "omelette": {
+   "n": "Omelette, pommes de terre, salade",
+   "slot": "dej",
+   "ing": [
+    [
+     "oeuf",
+     4
+    ],
+    [
+     "pdt",
+     350
+    ],
+    [
+     "emmental",
+     30
+    ],
+    [
+     "salade",
+     80
+    ],
+    [
+     "huile",
+     10
+    ]
+   ],
+   "steps": [
+    "Pommes de terre en dés au micro-ondes 6-7 min puis dorées à la poêle avec l'huile.",
+    "Omelette 4 œufs + emmental.",
+    "Salade à côté."
+   ]
+  },
+  "saumonpates": {
+   "n": "Saumon, pâtes complètes, épinards",
+   "slot": "din",
+   "ing": [
+    [
+     "saumon",
+     150
+    ],
+    [
+     "pates",
+     120
+    ],
+    [
+     "epinards",
+     200
+    ],
+    [
+     "huile",
+     5
+    ],
+    [
+     "painc",
+     50
+    ]
+   ],
+   "steps": [
+    "Pâtes à cuire (10 min).",
+    "Saumon à la poêle 4 min de chaque côté, peau en dessous d'abord.",
+    "Épinards 5 min à la poêle avec l'huile."
+   ]
+  },
+  "steak": {
+   "n": "Steak haché, semoule, ratatouille",
+   "slot": "din",
+   "ing": [
+    [
+     "boeuf",
+     200
+    ],
+    [
+     "semoule",
+     110
+    ],
+    [
+     "ratatouille",
+     250
+    ],
+    [
+     "painc",
+     60
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Semoule : même volume d'eau bouillante, couvrir 5 min.",
+    "Steak à la poêle 2-3 min par face.",
+    "Ratatouille réchauffée."
+   ]
+  },
+  "bolo": {
+   "n": "Pâtes bolognaise",
+   "slot": "din",
+   "ing": [
+    [
+     "boeuf",
+     170
+    ],
+    [
+     "pates",
+     120
+    ],
+    [
+     "sauce",
+     200
+    ],
+    [
+     "oignon",
+     0.5
+    ],
+    [
+     "carotte",
+     1
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Oignon et carotte râpée à la poêle, puis le bœuf, puis le coulis : 10 min.",
+    "Pâtes, sauce, emmental."
+   ]
+  },
+  "wraps": {
+   "n": "Wraps poulet, avocat, crudités",
+   "slot": "din",
+   "ing": [
+    [
+     "tortilla",
+     3
+    ],
+    [
+     "poulet",
+     170
+    ],
+    [
+     "avocat",
+     0.5
+    ],
+    [
+     "salade",
+     50
+    ],
+    [
+     "carotte",
+     1
+    ],
+    [
+     "emmental",
+     20
+    ]
+   ],
+   "steps": [
+    "Poulet en lamelles à la poêle 8 min (épices au choix).",
+    "Garnir les tortillas : poulet, avocat écrasé, salade, carotte râpée, emmental."
+   ]
+  },
+  "saumonriz": {
+   "n": "Saumon, riz, haricots verts",
+   "slot": "din",
+   "ing": [
+    [
+     "saumon",
+     150
+    ],
+    [
+     "riz",
+     120
+    ],
+    [
+     "hverts",
+     200
+    ],
+    [
+     "huile",
+     5
+    ],
+    [
+     "painc",
+     50
+    ]
+   ],
+   "steps": [
+    "Riz (12 min).",
+    "Saumon à la poêle 4 min par face.",
+    "Haricots verts 6 min à la poêle ou à la vapeur."
+   ]
+  },
+  "dhal": {
+   "n": "Dhal de lentilles corail, riz, œufs",
+   "slot": "din",
+   "ing": [
+    [
+     "lentilles",
+     90
+    ],
+    [
+     "coco",
+     100
+    ],
+    [
+     "tomate",
+     150
+    ],
+    [
+     "oignon",
+     0.5
+    ],
+    [
+     "riz",
+     80
+    ],
+    [
+     "oeuf",
+     2
+    ],
+    [
+     "epinards",
+     100
+    ]
+   ],
+   "steps": [
+    "Oignon revenu, puis lentilles, tomates, lait de coco, 300 ml d'eau, curry : 15 min.",
+    "Épinards dans les 5 dernières minutes.",
+    "Riz à part, deux œufs durs (10 min) à côté."
+   ]
+  },
+  "dess": {
+   "n": "Dessert : chocolat noir + skyr",
+   "slot": "din",
+   "ing": [
+    [
+     "choco",
+     20
+    ],
+    [
+     "skyr",
+     150
+    ]
+   ],
+   "steps": [
+    "Deux carrés de chocolat noir et un skyr."
+   ]
+  }
+ },
+ "days": [
+  {
+   "d": "Lun",
+   "m": [
+    "porridge",
+    "chili",
+    "col1",
+    "saumonpates"
+   ]
+  },
+  {
+   "d": "Mar",
+   "m": [
+    "oeufs",
+    "pouletriz",
+    "col2",
+    "steak"
+   ]
+  },
+  {
+   "d": "Mer",
+   "m": [
+    "porridge",
+    "chili",
+    "col1",
+    "bolo"
+   ]
+  },
+  {
+   "d": "Jeu",
+   "m": [
+    "oeufs",
+    "pouletriz",
+    "col2",
+    "wraps"
+   ]
+  },
+  {
+   "d": "Ven",
+   "m": [
+    "porridge",
+    "chili",
+    "col1",
+    "saumonriz"
+   ]
+  },
+  {
+   "d": "Sam",
+   "m": [
+    "oeufs",
+    "pthon",
+    "col2",
+    "bolo",
+    "dess"
+   ]
+  },
+  {
+   "d": "Dim",
+   "m": [
+    "porridge",
+    "omelette",
+    "col1",
+    "dhal"
+   ]
+  }
+ ],
+ "rules": [
+  "Objectif : maintenir 85 kg. Environ 3 000 kcal par jour, à ajuster : pèse-toi le matin 1 fois par semaine. Si tu perds plus de 0,5 kg en 2 semaines, ajoute une tranche de pain ou 30 g de riz/pâtes par repas ; si tu prends, enlève-les.",
+  "Protéines : 160-200 g par jour (environ 2 g/kg), réparties sur 4 repas de 30-60 g, la plage conseillée pour les sportifs qui s'entraînent en force.",
+  "Glucides : la plus grosse part de l'énergie (riz, pâtes, pain, avoine, fruits), surtout les jours de volley et de match.",
+  "Fibres : au moins 30 g par jour (céréales complètes, légumineuses, fruits et légumes).",
+  "Poisson gras (saumon) 2 fois par semaine pour les oméga-3 ; produits laitiers chaque jour pour le calcium.",
+  "Eau : 2 à 3 L par jour, plus les jours d'entraînement.",
+  "Les valeurs sont des estimations (tables de composition type Ciqual), à ±10 %."
+ ]
+}
